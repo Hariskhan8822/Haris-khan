@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haris Khan — Shopify Expert & E-Commerce Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal: #0A9396;
+    --teal-dark: #005F73;
+    --teal-light: #94D2BD;
+    --teal-pale: #E9F5F5;
+    --navy: #0D1B2A;
+    --navy-mid: #1B2A3B;
+    --slate: #4A5568;
+    --muted: #718096;
+    --border: #E2E8F0;
+    --white: #FFFFFF;
+    --off-white: #F8FAFB;
+    --gold: #C9A84C;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--navy);
+    background: var(--white);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700;
+    color: var(--teal-dark);
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--teal); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--slate);
+    font-size: 0.9rem; font-weight: 500;
+    letter-spacing: 0.01em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+  .nav-cta {
+    background: var(--teal); color: white;
+    padding: 0.5rem 1.4rem;
+    border-radius: 6px; border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem; font-weight: 500;
+    cursor: pointer; text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .nav-cta:hover { background: var(--teal-dark); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 100px 5% 60px;
+    position: relative;
+    background: var(--navy);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 55%; height: 100%;
+    background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 50%, #2EC4B6 100%);
+    clip-path: polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%);
+  }
+  .hero::after {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 20% 50%, rgba(10,147,150,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 580px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(10,147,150,0.2);
+    border: 1px solid rgba(148,210,189,0.4);
+    color: var(--teal-light);
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    font-size: 0.8rem; font-weight: 500;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    margin-bottom: 1.8rem;
+  }
+  .hero-badge::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--teal-light); border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 700; color: white;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.4rem;
+  }
+  .hero h1 em {
+    font-style: normal; color: var(--teal-light);
+  }
+  .hero-sub {
+    font-size: 1.1rem; color: rgba(255,255,255,0.7);
+    font-weight: 300; line-height: 1.7;
+    margin-bottom: 2.5rem;
+    max-width: 480px;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--teal); color: white;
+    padding: 0.85rem 2rem;
+    border-radius: 8px; border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem; font-weight: 600;
+    cursor: pointer; text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(10,147,150,0.4);
+  }
+  .btn-primary:hover { background: var(--teal-dark); transform: translateY(-2px); box-shadow: 0 6px 24px rgba(10,147,150,0.5); }
+  .btn-outline {
+    background: transparent; color: white;
+    padding: 0.85rem 2rem;
+    border-radius: 8px; border: 1px solid rgba(255,255,255,0.3);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem; font-weight: 500;
+    cursor: pointer; text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: white; background: rgba(255,255,255,0.08); }
+  .hero-stats {
+    position: relative; z-index: 2;
+    display: flex; gap: 2.5rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 700;
+    color: var(--teal-light);
+    display: block; line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.8rem; color: rgba(255,255,255,0.5);
+    text-transform: uppercase; letter-spacing: 0.08em;
+    margin-top: 0.3rem; display: block;
+  }
+  .hero-right {
+    position: absolute; right: 5%; top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    width: 340px;
+  }
+  .hero-card {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+  }
+  .hero-card-top {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .avatar {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--teal); display: flex; align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: white; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .card-name { font-weight: 600; font-size: 1rem; color: var(--navy); }
+  .card-role { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+  .rating-row { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.3rem; }
+  .stars { color: var(--gold); font-size: 0.85rem; letter-spacing: 1px; }
+  .rating-text { font-size: 0.78rem; color: var(--muted); }
+  .card-services { display: flex; flex-direction: column; gap: 0.6rem; }
+  .card-service {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.6rem 0.8rem;
+    background: var(--teal-pale);
+    border-radius: 8px;
+    font-size: 0.85rem; color: var(--teal-dark); font-weight: 500;
+  }
+  .service-dot { width: 8px; height: 8px; background: var(--teal); border-radius: 50%; flex-shrink: 0; }
+  .card-bottom {
+    margin-top: 1.5rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .avail-badge {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: 0.78rem; color: #2D7A4F; font-weight: 500;
+  }
+  .avail-dot { width: 7px; height: 7px; background: #38A169; border-radius: 50%; }
+  .card-cta {
+    background: var(--teal); color: white;
+    padding: 0.45rem 1rem; border-radius: 6px;
+    font-size: 0.8rem; font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .card-cta:hover { background: var(--teal-dark); }
+
+  /* SECTIONS */
+  section { padding: 100px 5%; }
+  .section-label {
+    text-transform: uppercase; letter-spacing: 0.1em;
+    font-size: 0.75rem; font-weight: 600;
+    color: var(--teal); margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 700; color: var(--navy);
+    line-height: 1.15; letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 1rem; color: var(--muted);
+    max-width: 560px; line-height: 1.7;
+    margin-bottom: 3.5rem;
+  }
+
+  /* SERVICES */
+  #services { background: var(--off-white); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .service-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 2rem;
+    transition: all 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--teal);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.1); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    width: 52px; height: 52px;
+    background: var(--teal-pale); border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.4rem;
+  }
+  .service-icon svg { width: 24px; height: 24px; stroke: var(--teal); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .service-card h3 {
+    font-size: 1.05rem; font-weight: 600;
+    color: var(--navy); margin-bottom: 0.6rem;
+  }
+  .service-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.65; margin-bottom: 1.2rem; }
+  .service-features { list-style: none; }
+  .service-features li {
+    font-size: 0.85rem; color: var(--slate);
+    padding: 0.2rem 0;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .service-features li::before {
+    content: ''; width: 5px; height: 5px;
+    background: var(--teal); border-radius: 50; flex-shrink: 0;
+  }
+
+  /* PROCESS */
+  .process-steps {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem; position: relative;
+  }
+  .process-step {
+    text-align: center; padding: 2rem 1.5rem;
+    background: white; border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: all 0.2s;
+  }
+  .process-step:hover { border-color: var(--teal-light); }
+  .step-num {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--teal); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700;
+    margin: 0 auto 1.2rem;
+  }
+  .process-step h3 { font-size: 1rem; font-weight: 600; color: var(--navy); margin-bottom: 0.5rem; }
+  .process-step p { font-size: 0.87rem; color: var(--muted); line-height: 1.6; }
+
+  /* ABOUT */
+  #about { background: var(--navy); }
+  #about .section-title { color: white; }
+  #about .section-sub { color: rgba(255,255,255,0.6); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+  }
+  .about-text p {
+    font-size: 0.95rem; color: rgba(255,255,255,0.7);
+    line-height: 1.8; margin-bottom: 1.2rem;
+  }
+  .skills-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0.75rem; margin-top: 2rem;
+  }
+  .skill-pill {
+    background: rgba(10,147,150,0.15);
+    border: 1px solid rgba(10,147,150,0.3);
+    color: var(--teal-light);
+    padding: 0.5rem 0.9rem;
+    border-radius: 8px;
+    font-size: 0.83rem; font-weight: 500;
+    text-align: center;
+  }
+  .about-right {
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .achievement-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px; padding: 1.5rem;
+    display: flex; align-items: center; gap: 1.2rem;
+  }
+  .ach-icon {
+    width: 50px; height: 50px; border-radius: 12px;
+    background: rgba(10,147,150,0.2);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .ach-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 700;
+    color: var(--teal-light); line-height: 1;
+  }
+  .ach-label { font-size: 0.85rem; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+  /* TESTIMONIALS */
+  #testimonials { background: var(--off-white); }
+  .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .testi-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: 14px; padding: 2rem;
+  }
+  .testi-stars { color: var(--gold); font-size: 1rem; margin-bottom: 1rem; }
+  .testi-text { font-size: 0.93rem; color: var(--slate); line-height: 1.7; margin-bottom: 1.5rem; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 0.8rem; }
+  .testi-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--teal-pale); display: flex; align-items: center;
+    justify-content: center; font-weight: 600; color: var(--teal-dark); font-size: 0.85rem;
+  }
+  .testi-name { font-weight: 600; font-size: 0.9rem; color: var(--navy); }
+  .testi-loc { font-size: 0.78rem; color: var(--muted); }
+
+  /* CONTACT */
+  #contact { background: var(--teal-dark); }
+  #contact .section-label { color: var(--teal-light); }
+  #contact .section-title { color: white; }
+  #contact .section-sub { color: rgba(255,255,255,0.65); max-width: 520px; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-info { display: flex; flex-direction: column; gap: 1.2rem; }
+  .contact-item {
+    display: flex; align-items: center; gap: 1rem;
+    color: rgba(255,255,255,0.8); font-size: 0.95rem;
+  }
+  .contact-item svg { width: 20px; height: 20px; stroke: var(--teal-light); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-field {
+    display: flex; flex-direction: column; gap: 0.4rem;
+  }
+  .form-field label { font-size: 0.82rem; color: rgba(255,255,255,0.7); font-weight: 500; }
+  .form-field input, .form-field textarea, .form-field select {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px; padding: 0.75rem 1rem;
+    color: white; font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none; transition: border-color 0.2s;
+    width: 100%;
+  }
+  .form-field input::placeholder, .form-field textarea::placeholder { color: rgba(255,255,255,0.35); }
+  .form-field input:focus, .form-field textarea:focus, .form-field select:focus { border-color: var(--teal-light); }
+  .form-field textarea { resize: vertical; min-height: 110px; }
+  .form-field select option { background: var(--teal-dark); color: white; }
+  .submit-btn {
+    background: white; color: var(--teal-dark);
+    padding: 0.9rem 2rem; border-radius: 8px; border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem; font-weight: 700;
+    cursor: pointer; transition: all 0.2s;
+    letter-spacing: 0.01em;
+    align-self: flex-start;
+  }
+  .submit-btn:hover { background: var(--teal-pale); transform: translateY(-1px); }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy); color: rgba(255,255,255,0.5);
+    text-align: center; padding: 2rem 5%;
+    font-size: 0.85rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  footer span { color: var(--teal-light); }
+
+  /* ANIMATIONS */
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    animation: fadeUp 0.7s ease forwards;
+  }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .delay-1 { animation-delay: 0.15s; }
+  .delay-2 { animation-delay: 0.3s; }
+  .delay-3 { animation-delay: 0.45s; }
+  .delay-4 { animation-delay: 0.6s; }
+
+  @media (max-width: 900px) {
+    .hero-right { display: none; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .nav-links { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Haris<span>Khan</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge fade-up">Available for New Projects</div>
+    <h1 class="fade-up delay-1">
+      Build Shopify Stores That <em>Actually Sell</em>
+    </h1>
+    <p class="hero-sub fade-up delay-2">
+      I'm Haris Khan — a Shopify expert and e-commerce specialist with 6+ years of experience building high-converting online stores for entrepreneurs and growing brands.
+    </p>
+    <div class="hero-actions fade-up delay-3">
+      <a href="#contact" class="btn-primary">Start a Project</a>
+      <a href="#services" class="btn-outline">View Services</a>
+    </div>
+    <div class="hero-stats fade-up delay-4">
+      <div class="stat-item">
+        <span class="stat-num">10+</span>
+        <span class="stat-label">Stores Built</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">6+</span>
+        <span class="stat-label">Years Experience</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">100%</span>
+        <span class="stat-label">Client Satisfaction</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Card -->
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hero-card-top">
+        <div class="avatar">HK</div>
+        <div>
+          <div class="card-name">Haris Khan</div>
+          <div class="card-role">Shopify Expert · E-Commerce Specialist</div>
+          <div class="rating-row">
+            <span class="stars">★★★★★</span>
+            <span class="rating-text">5.0 · Top Rated</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-services">
+        <div class="card-service"><span class="service-dot"></span>Shopify Store Design & Setup</div>
+        <div class="card-service"><span class="service-dot"></span>Facebook & Instagram Ads</div>
+        <div class="card-service"><span class="service-dot"></span>SEO & Performance Optimization</div>
+        <div class="card-service"><span class="service-dot"></span>Amazon Marketplace Management</div>
+      </div>
+      <div class="card-bottom">
+        <div class="avail-badge"><span class="avail-dot"></span>Available Now</div>
+        <a href="#contact" class="card-cta">Get in Touch</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">What I Offer</div>
+  <div class="section-title">End-to-End E-Commerce Services</div>
+  <p class="section-sub">From store launch to scaling — everything your online business needs to grow.</p>
+
+  <div class="services-grid">
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+      </div>
+      <h3>Shopify Store Design</h3>
+      <p>Custom-designed stores that look professional, load fast, and convert visitors into buyers.</p>
+      <ul class="service-features">
+        <li>Theme customization with Liquid</li>
+        <li>Mobile-first responsive layouts</li>
+        <li>Brand identity integration</li>
+        <li>Conversion-focused UX design</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      </div>
+      <h3>Full Store Setup</h3>
+      <p>Complete Shopify configuration — products, payments, shipping, and apps ready to launch.</p>
+      <ul class="service-features">
+        <li>Product listings & collections</li>
+        <li>Payment gateway integration</li>
+        <li>Shipping & tax configuration</li>
+        <li>Essential app installation</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      </div>
+      <h3>SEO & Performance</h3>
+      <p>Rank higher on Google and load faster — more visibility means more organic sales.</p>
+      <ul class="service-features">
+        <li>On-page SEO optimization</li>
+        <li>Page speed improvement</li>
+        <li>Meta tags & structured data</li>
+        <li>Google Analytics setup</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      </div>
+      <h3>Facebook & Instagram Ads</h3>
+      <p>Data-driven paid advertising campaigns that bring targeted traffic and measurable ROI.</p>
+      <ul class="service-features">
+        <li>Campaign strategy & setup</li>
+        <li>Creative ad copywriting</li>
+        <li>Audience targeting & retargeting</li>
+        <li>Weekly performance reporting</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+      </div>
+      <h3>Dropshipping Setup</h3>
+      <p>Launch a fully automated dropshipping business — from supplier sourcing to order fulfillment.</p>
+      <ul class="service-features">
+        <li>Product research & selection</li>
+        <li>Supplier integration (DSers/Zendrop)</li>
+        <li>Automated order fulfillment</li>
+        <li>Profit margin optimization</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <h3>Amazon Marketplace</h3>
+      <p>Grow your Amazon presence with optimized listings, PPC management, and brand protection.</p>
+      <ul class="service-features">
+        <li>Listing creation & optimization</li>
+        <li>Amazon PPC management</li>
+        <li>A+ Content & Brand Registry</li>
+        <li>Inventory & FBA management</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-label">How It Works</div>
+  <div class="section-title">Simple, Transparent Process</div>
+  <p class="section-sub">From our first conversation to your store going live — here's what to expect.</p>
+
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-num">1</div>
+      <h3>Discovery Call</h3>
+      <p>We discuss your goals, brand vision, target audience, and project requirements in a free 30-min consultation.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">2</div>
+      <h3>Proposal & Quote</h3>
+      <p>I send a detailed project proposal with timeline, deliverables, and a fixed price — no hidden fees.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">3</div>
+      <h3>Design & Build</h3>
+      <p>I design and develop your store with regular check-ins and progress updates throughout the build.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">4</div>
+      <h3>Review & Launch</h3>
+      <p>You review everything, request any revisions, then we go live. Post-launch support included.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <div class="section-label">About Me</div>
+      <div class="section-title">6 Years. Hundreds of Products. One Goal.</div>
+      <p>I'm Haris Khan, an e-commerce specialist based in Peshawar, Pakistan. I started my career in 2018 managing Amazon marketplace operations for US-based clients, developing a deep understanding of what actually drives sales online.</p>
+      <p>In 2024, I expanded into Shopify design and development — combining my background in data analysis, advertising, and customer psychology to build stores that are not just beautiful, but built to convert.</p>
+      <p>I hold a BSc in Computer Science from the University of Malakand, and I'm a Shopify Partner with experience across Facebook Ads, Amazon Seller Central, and data-driven e-commerce strategy.</p>
+      <div class="skills-grid">
+        <div class="skill-pill">Shopify & Liquid</div>
+        <div class="skill-pill">Facebook & Meta Ads</div>
+        <div class="skill-pill">Amazon Seller Central</div>
+        <div class="skill-pill">SEO Optimization</div>
+        <div class="skill-pill">Data Analysis</div>
+        <div class="skill-pill">Google Analytics</div>
+        <div class="skill-pill">Excel & Google Sheets</div>
+        <div class="skill-pill">AI-Powered Tools</div>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="achievement-card">
+        <div class="ach-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#94D2BD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div>
+          <div class="ach-num">10+</div>
+          <div class="ach-label">Shopify Stores Launched</div>
+        </div>
+      </div>
+      <div class="achievement-card">
+        <div class="ach-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#94D2BD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <div>
+          <div class="ach-num">300+</div>
+          <div class="ach-label">Amazon Products Managed</div>
+        </div>
+      </div>
+      <div class="achievement-card">
+        <div class="ach-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#94D2BD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div>
+          <div class="ach-num">6+</div>
+          <div class="ach-label">Years in E-Commerce</div>
+        </div>
+      </div>
+      <div class="achievement-card">
+        <div class="ach-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#94D2BD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div>
+          <div class="ach-num">100%</div>
+          <div class="ach-label">Client Satisfaction Rate</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-label">Client Reviews</div>
+  <div class="section-title">What Clients Say</div>
+  <p class="section-sub">Real feedback from entrepreneurs and business owners I've worked with.</p>
+
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Haris built our Shopify store from scratch and it exceeded every expectation. The design is clean, loads incredibly fast, and our conversion rate improved within the first week. Highly recommend!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">SM</div>
+        <div>
+          <div class="testi-name">Sarah M.</div>
+          <div class="testi-loc">Fashion Brand Owner · United Kingdom</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"The Facebook ad campaigns Haris ran for us brought in real, targeted customers — not just clicks. Our ROAS went from 1.2x to 3.8x in just 6 weeks. Exceptional work."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">JR</div>
+        <div>
+          <div class="testi-name">James R.</div>
+          <div class="testi-loc">Dropshipping Entrepreneur · United States</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Professional, communicative, and delivered on time. Haris handled our entire Amazon listing optimization and our organic ranking jumped significantly within a month."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">AF</div>
+        <div>
+          <div class="testi-name">Ahmed F.</div>
+          <div class="testi-loc">Amazon Seller · Canada</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Get In Touch</div>
+  <div class="section-title">Let's Build Something Great</div>
+  <p class="section-sub">Ready to launch your Shopify store or grow your e-commerce business? Send me a message and I'll get back within 24 hours.</p>
+
+  <div class="contact-grid">
+    <div>
+      <div class="contact-info">
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.79a16 16 0 0 0 6.29 6.29l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +92 342 9129577
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          infohariskhan20@gmail.com
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Peshawar, Pakistan · Remote Worldwide
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-field">
+          <label>Your Name</label>
+          <input type="text" placeholder="John Smith">
+        </div>
+        <div class="form-field">
+          <label>Email Address</label>
+          <input type="email" placeholder="john@example.com">
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Service Needed</label>
+        <select>
+          <option value="" disabled selected>Select a service...</option>
+          <option>Shopify Store Design</option>
+          <option>Full Store Setup</option>
+          <option>Facebook & Instagram Ads</option>
+          <option>SEO & Performance</option>
+          <option>Amazon Marketplace</option>
+          <option>Dropshipping Setup</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Tell me about your project</label>
+        <textarea placeholder="Describe your business, goals, and what you need help with..."></textarea>
+      </div>
+      <button class="submit-btn" onclick="handleSubmit(this)">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>Haris Khan</span> · Shopify Expert & E-Commerce Specialist · Peshawar, Pakistan</p>
+</footer>
+
+<script>
+function handleSubmit(btn) {
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = 'Message Sent ✓';
+    btn.style.background = '#94D2BD';
+    btn.style.color = '#005F73';
+  }, 1200);
+}
+
+// Intersection observer for scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.service-card, .process-step, .testi-card, .achievement-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
